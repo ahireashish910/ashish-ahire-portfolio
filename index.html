@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Ahire | Creative Graphic & Game Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /*
+         * CSS VARIABLES FOR THEME
+         */
+        :root {
+            /* Light Mode */
+            --bg-primary: #f8fafc; /* slate-50 */
+            --bg-secondary: #ffffff; /* white */
+            --bg-nav: rgba(248, 250, 252, 0.85); /* nav bg */
+            --text-primary: #1e293b; /* slate-800 */
+            --text-secondary: #64748b; /* slate-500 */
+            --accent: #6366f1; /* indigo-600 */
+            --accent-soft: #eef2ff; /* indigo-50 */
+            --border-color: #e2e8f0; /* slate-200 */
+            --shadow-color: rgba(99, 102, 241, 0.1);
+            --shadow-color-darker: rgba(99, 102, 241, 0.2);
+        }
+
+        html.dark {
+            /* Dark Mode */
+            --bg-primary: #0f172a; /* slate-900 */
+            --bg-secondary: #1e293b; /* slate-800 */
+            --bg-nav: rgba(15, 23, 42, 0.85); /* nav bg */
+            --text-primary: #e2e8f0; /* slate-200 */
+            --text-secondary: #94a3b8; /* slate-400 */
+            --accent: #818cf8; /* indigo-400 */
+            --accent-soft: #3730a3; /* indigo-800 */
+            --border-color: #334155; /* slate-700 */
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --shadow-color-darker: rgba(0, 0, 0, 0.4);
+        }
+
+        /*
+         * GLOBAL STYLES
+         */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /*
+         * INTERACTIVE ELEMENTS
+         */
+        
+        /* Skill Button Style */
+        .skill-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            border-radius: 9999px; /* Pill shape */
+            font-weight: 500;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+        .skill-btn:hover {
+            color: var(--accent);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 15px var(--shadow-color-darker);
+        }
+        /* Active State */
+        .skill-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            font-weight: 600;
+            border-color: var(--accent);
+        }
+
+        /* Portfolio Card Transition */
+        .portfolio-item {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.3s ease;
+            border-radius: 1.5rem; /* softer 2xl rounded */
+        }
+        .portfolio-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 15px 25px var(--shadow-color-darker);
+        }
+        
+        /* Experience Toggle Style */
+        .exp-toggle-btn {
+            color: var(--text-secondary);
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+        }
+        .exp-toggle-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 6px var(--shadow-color-darker);
+        }
+        .exp-toggle-btn-container {
+             background-color: var(--bg-secondary);
+             border: 1px solid var(--border-color);
+        }
+
+        /* Tag Style for portfolio items */
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            border-radius: 0.5rem;
+        }
+        html.dark .tag {
+            background-color: var(--bg-secondary);
+        }
+
+
+        /*
+         * LAYOUT & DECORATION
+         */
+        .section-container {
+            background-color: var(--bg-secondary);
+            border-radius: 1.5rem; /* 2xl */
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 20px var(--shadow-color);
+        }
+         
+        /* Header background */
+        .header-bg {
+            background-color: var(--bg-secondary);
+        }
+
+        /* Navigation Style */
+        .sticky-nav {
+            background-color: var(--bg-nav);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        /* Timeline Markers */
+        .timeline-dot {
+            background-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--bg-secondary), 0 0 0 6px var(--border-color);
+        }
+        .timeline-line {
+            border-color: var(--border-color);
+        }
+        .experience-item[data-category="creative"] .timeline-dot {
+            background-color: var(--accent);
+        }
+         .experience-item[data-category="other"] .timeline-dot {
+            background-color: var(--text-secondary);
+        }
+
+        /* Details Summary Marker */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details > summary::after {
+            content: '+';
+            font-weight: 800;
+            float: right;
+            margin-left: 0.5rem;
+            color: var(--accent);
+        }
+        details[open] > summary::after {
+            content: '−';
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 p-3 rounded-full shadow-lg" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+        <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM4.95 14.536a1 1 0 001.414 1.414l.707-.707a1 1 0 00-1.414-1.414l-.707.707zM3.5 10a1 1 0 011-1h1a1 1 0 110 2H4.5a1 1 0 01-1-1zM16.5 10a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zM6.364 6.364a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM14.536 6.364a1 1 0 010-1.414l.707-.707a1 1 0 011.414 1.414l-.707.707a1 1 0 01-1.414 0z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+    </button>
+
+
+    <header id="home" class="header-bg">
+        <div class="container mx-auto max-w-5xl px-6 py-20 text-center">
+            <h1 class="text-6xl md:text-7xl font-extrabold tracking-tight leading-none" style="color: var(--accent);">ASHISH AHIRE</h1>
+            <p class="mt-6 text-2xl md:text-3xl font-light" style="color: var(--text-primary);">Creative Graphic & Game Designer</p>
+            <div class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-4 font-medium text-sm" style="color: var(--text-secondary);">
+                <span>[ Nashik, India ]</span>
+                <span class="opacity-50">•</span>
+                <a href="tel:+917972517954" class="transition duration-300" style="--hover-color: var(--accent);" onmouseover="this.style.color=this.style.getPropertyValue('--hover-color');" onmouseout="this.style.color=null;">+(91) 7972517954</a>
+                <span class="opacity-50">•</span>
+                <a href="mailto:ashahire00@gmail.com" class="transition duration-300" style="--hover-color: var(--accent);" onmouseover="this.style.color=this.style.getPropertyValue('--hover-color');" onmouseout="this.style.color=null;">ashahire00@gmail.com</a>
+            </div>
+            <div class="mt-12 flex justify-center space-x-4 md:space-x-8">
+                <a href="https://ashahire.artstation.com/" target="_blank" class="skill-btn">ArtStation</a>
+                <a href="https://www.youtube.com/@ashahire00" target="_blank" class="skill-btn">YouTube @ashahire00</a>
+                <a href="https://www.coregames.com/user/4cd681d1e5834bd4b3d1150c83e149b1" target="_blank" class="skill-btn">CoreGames</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sticky top-0 z-40 sticky-nav">
+        <div class="container mx-auto max-w-5xl px-6">
+            <div class="flex justify-center space-x-4 md:space-x-12">
+                <a href="#home" class="nav-link font-medium py-4 px-2 transition duration-300 border-b-2 border-transparent" style="color: var(--text-secondary); --hover-color: var(--accent);" onmouseover="this.style.color=this.style.getPropertyValue('--hover-color'); this.style.borderColor=this.style.getPropertyValue('--hover-color');" onmouseout="this.style.color=null; this.style.borderColor='transparent';">Home</a>
+                <a href="#skills" class="nav-link font-medium py-4 px-2 transition duration-300 border-b-2 border-transparent" style="color: var(--text-secondary); --hover-color: var(--accent);" onmouseover="this.style.color=this.style.getPropertyValue('--hover-color'); this.style.borderColor=this.style.getPropertyValue('--hover-color');" onmouseout="this.style.color=null; this.style.borderColor='transparent';">Skills</a>
+                <a href="#portfolio" class="nav-link font-medium py-4 px-2 transition duration-300 border-b-2 border-transparent" style="color: var(--text-secondary); --hover-color: var(--accent);" onmouseover="this.style.color=this.style.getPropertyValue('--hover-color'); this.style.borderColor=this.style.getPropertyValue('--hover-color');" onmouseout="this.style.color=null; this.style.borderColor='transparent';">Portfolio</a>
+                <a href="#experience" class="nav-link font-medium py-4 px-2 transition duration-300 border-b-2 border-transparent" style="color: var(--text-secondary); --hover-color: var(--accent);" onmouseover="this.style.color=this.style.getPropertyValue('--hover-color'); this.style.borderColor=this.style.getPropertyValue('--hover-color');" onmouseout="this.style.color=null; this.style.borderColor='transparent';">Experience</a>
+                <a href="#education" class="nav-link font-medium py-4 px-2 transition duration-300 border-b-2 border-transparent" style="color: var(--text-secondary); --hover-color: var(--accent);" onmouseover="this.style.color=this.style.getPropertyValue('--hover-color'); this.style.borderColor=this.style.getPropertyValue('--hover-color');" onmouseout="this.style.color=null; this.style.borderColor='transparent';">Education</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto max-w-5xl px-6">
+
+        <section class="py-16 md:py-24">
+            <h2 class="text-3xl font-extrabold text-center mb-6" style="color: var(--text-primary);">Professional Summary</h2>
+            <p class="text-lg leading-relaxed text-center max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                Welcome to my interactive resume. I am a highly creative and results-driven Graphic & Game Designer with experience spanning 3D modeling, game development, and high-volume production design. I specialize in translating complex concepts into compelling visual narratives, leveraging industry tools like Blender, Maya, and the Adobe Creative Suite.
+            </p>
+            <p class="mt-4 text-lg leading-relaxed text-center max-w-3xl mx-auto" style="color: var(--text-secondary);">
+                Use the interactive sections below to filter my projects by skill and toggle between different professional experience types.
+            </p>
+        </section>
+
+        <section id="skills" class="py-16 md:py-24 section-container mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold mb-4" style="color: var(--text-primary);">Core Skills & Software Expertise</h2>
+                <p class="text-md max-w-3xl mx-auto" style="color: var(--text-secondary);">Click on any skill to instantly filter the Portfolio section below. Click "Show All" to clear the filter.</p>
+                <button id="clear-filter" class="mt-6 py-2 px-6 font-semibold rounded-full shadow-lg transition duration-300 transform hover:scale-[1.02]" style="background-color: var(--accent); color: white;">
+                    Show All Projects
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4">
+                
+                <div class="p-4">
+                    <h3 class="text-xl font-bold mb-4 border-b pb-2" style="color: var(--accent); border-color: var(--border-color);">3D Modeling & Game Dev</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="skill-btn" data-skill="Blender">Blender</button>
+                        <button class="skill-btn" data-skill="Maya">Maya</button>
+                        <button class="skill-btn" data-skill="Unreal Engine">Unreal Engine</button>
+                        <button class="skill-btn" data-skill="Unity 3D">Unity 3D</button>
+                        <button class="skill-btn" data-skill="C#">C#</button>
+                        <button class="skill-btn" data-skill="C">C (Game Logic)</button>
+                        <button class="skill-btn" data-skill="Game Design">Game Design</button>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <h3 class="text-xl font-bold mb-4 border-b pb-2" style="color: var(--accent); border-color: var(--border-color);">Graphic & Motion Design</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="skill-btn" data-skill="Photoshop">Adobe Photoshop</button>
+                        <button class="skill-btn" data-skill="Illustrator">Adobe Illustrator</button>
+                        <button class="skill-btn" data-skill="After Effects">Adobe After Effects</button>
+                        <button class="skill-btn" data-skill="Premiere Pro">Adobe Premiere Pro</button>
+                        <button class="skill-btn" data-skill="Adobe XD">Adobe XD</button>
+                        <button class="skill-btn" data-skill="Canva">Canva</button>
+                        <button class="skill-btn" data-skill="Corel Draw">Corel Draw</button>
+                        <button class="skill-btn" data-skill="Dieline Design">Dieline/Packaging</button>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <h3 class="text-xl font-bold mb-4 border-b pb-2" style="color: var(--accent); border-color: var(--border-color);">Technical & Workflow</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="skill-btn" data-skill="CRM Systems">CRM Systems</button>
+                        <button class="skill-btn" data-skill="Microsoft Excel">Microsoft Excel</button>
+                        <button class="skill-btn" data-skill="Troubleshooting">Hardware/Software Troubleshooting</button>
+                        <button class="skill-btn" data-skill="Jira">Jira</button>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <h3 class="text-xl font-bold mb-4 border-b pb-2" style="color: var(--accent); border-color: var(--border-color);">Soft Skills</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="skill-btn" data-skill="Communication">Strong Communication</button>
+                        <button class="skill-btn" data-skill="Problem Solving">Creative Problem Solving</button>
+                        <button class="skill-btn" data-skill="Collaboration">Team Collaboration</button>
+                        <button class="skill-btn" data-skill="Time Management">Time Management</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="portfolio" class="py-16 md:py-24 overflow-hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold mb-4" style="color: var(--text-primary);">Projects & Portfolio</h2>
+                <p class="text-md max-w-3xl mx-auto" style="color: var(--text-secondary);">A selection of projects demonstrating hands-on development and creative application of my skills.</p>
+                <p id="filter-status" class="mt-4 text-lg font-medium h-6" style="color: var(--accent);"></p>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="portfolio-item p-6" data-skills="Unity 3D,C#,Game Design,Problem Solving">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Educational Color Ratio Game</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Developed a hands-on educational game using Unity for children to visualize and understand mathematical ratios through color mixing and balancing. The prototype is live for play.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tag">Unity 3D</span>
+                        <span class="tag">C#</span>
+                        <span class="tag">Game Design</span>
+                    </div>
+                    <a href="https://play.unity.com/mg/other/build-1t5" target="_blank" class="text-sm font-semibold underline transition duration-300" style="color: var(--accent);">
+                        Play the Prototype Live &rarr;
+                    </a>
+                </div>
+
+                <div class="portfolio-item p-6" data-skills="Dieline Design,Corel Draw,Photoshop">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Packaging Design & Dieline Production</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Developed precise, structural dielines and templates for custom packaging using **Corel Draw**. Focused on optimal material usage and creating visually appealing, ready-to-construct designs.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Dieline Design</span>
+                        <span class="tag">Corel Draw</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item p-6" data-skills="Unity 3D,Unreal Engine,C#">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">RPG Game Prototype</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Designed, blocked out, and programmed functional RPG levels, demonstrating proficiency in both Unity 3D and Unreal Engine environment creation.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Unity 3D</span>
+                        <span class="tag">Unreal Engine</span>
+                        <span class="tag">C#</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item p-6" data-skills="Blender,Maya">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">3D Game Assets</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Developed a portfolio of optimized low-poly models in Blender and Maya, focusing on efficient topology and texturing for game integration.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Blender</span>
+                        <span class="tag">Maya</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item p-6" data-skills="Game Design">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Core GameJam – Miramare Heist</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Collaborated on the rapid development of a survival heist game prototype for a GameJam, gaining experience in fast-paced game design iteration.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Game Design</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item p-6" data-skills="Adobe XD,Photoshop,Web Design">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Mobile App UI/UX Mockup</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Designed a complete set of high-fidelity screens and interactive prototypes for an educational mobile game using Adobe XD and assets refined in Photoshop.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Adobe XD</span>
+                        <span class="tag">Photoshop</span>
+                        <span class="tag">Web Design</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item p-6" data-skills="CRM Systems,Microsoft Excel,Collaboration">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Sales Data Visualization & Reporting</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Extracted, cleaned, and analyzed customer data from CRM Systems. Used advanced functions in Microsoft Excel to create actionable dashboards for the sales team.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">CRM Systems</span>
+                        <span class="tag">Microsoft Excel</span>
+                        <span class="tag">Collaboration</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item p-6" data-skills="Canva,Corel Draw,Illustrator,Photoshop">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Rapid Content & Vector Graphics Project</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Developed a high-volume content strategy, producing professional social media posts using Canva for rapid iteration and complex vector assets using Corel Draw and Illustrator.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Canva</span>
+                        <span class="tag">Corel Draw</span>
+                        <span class="tag">Illustrator</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item p-6" data-skills="After Effects,Premiere Pro,Blender">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">YouTube Channel (3D Animation)</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Produced, edited, and rendered short-form 3D animation videos, building skills in sequence timing, visual storytelling, and post-production.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">After Effects</span>
+                        <span class="tag">Premiere Pro</span>
+                        <span class="tag">Blender</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item p-6" data-skills="Blender,Maya,Photoshop,Illustrator">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Freelance Design Work</h3>
+                    <p class="mb-4 text-sm" style="color: var(--text-secondary);">Various freelance projects including brand identity, 3D/2D asset creation, and marketing materials, linked to my main freelance role.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag">Blender</span>
+                        <span class="tag">Maya</span>
+                        <span class="tag">Photoshop</span
+                        <span class="tag">Illustrator</span>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <section id="experience" class="py-16 md:py-24 section-container mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold mb-4" style="color: var(--text-primary);">Professional Experience</h2>
+                <p class="text-md max-w-3xl mx-auto" style="color: var(--text-secondary);">Use the toggles below to focus on my Creative Roles or Technical/Support background.</p>
+                <div id="experience-toggles" class="mt-8 flex justify-center space-x-2 p-1 rounded-full max-w-sm mx-auto shadow-inner exp-toggle-btn-container">
+                    <button class="exp-toggle-btn w-full py-2 px-4 rounded-full font-medium transition duration-300" data-category="all">All Experience</button>
+                    <button class="exp-toggle-btn w-full py-2 px-4 rounded-full font-medium transition duration-300" data-category="creative">Creative Roles</button>
+                    <button class="exp-toggle-btn w-full py-2 px-4 rounded-full font-medium transition duration-300" data-category="other">Technical/Support</button>
+                </div>
+            </div>
+
+            <div id="experience-timeline" class="relative mt-16 max-w-3xl mx-auto">
+                
+                <div class="experience-item mb-12 pl-12 relative timeline-line transition-all duration-300" data-category="creative">
+                    <span class="timeline-dot absolute -left-[14px] top-0 w-7 h-7 rounded-full transition-all duration-300"></span>
+                    <p class="text-sm font-medium mb-1" style="color: var(--text-secondary);">Sep 2025 – Present</p>
+                    <h3 class="text-xl font-bold" style="color: var(--text-primary);">Packaging & Web Designer</h3>
+                    <p class="text-md font-medium mb-3" style="color: var(--text-secondary);">Amerco Packaging – Nashik</p>
+                    <details class="text-sm" style="color: var(--text-secondary);">
+                        <summary class="cursor-pointer text-base font-semibold" style="color: var(--text-primary);">View Key Responsibilities</summary>
+                        <ul class="list-disc list-outside pl-5 space-y-2 mt-2">
+                            <li>Designed precise dielines and structural templates for a wide range of custom packaging, ensuring maximum material efficiency and stability.</li>
+                            <li>Managed prepress and printing specifications, optimizing files for large-scale lithography and digital press runs.</li>
+                            <li>Led the design, layout, and maintenance of the corporate website, focusing on a modern aesthetic and improved user experience.</li>
+                        </ul>
+                    </details>
+                </div>
+                <div class="experience-item mb-12 pl-12 relative timeline-line transition-all duration-300" data-category="creative">
+                    <span class="timeline-dot absolute -left-[14px] top-0 w-7 h-7 rounded-full transition-all duration-300"></span>
+                    <p class="text-sm font-medium mb-1" style="color: var(--text-secondary);">2018 – Present</p>
+                    <h3 class="text-xl font-bold" style="color: var(--text-primary);">Freelance Graphic Designer</h3>
+                    <p class="text-md font-medium mb-3" style="color: var(--text-secondary);">&nbsp;</p> <details class="text-sm" style="color: var(--text-secondary);">
+                        <summary class="cursor-pointer text-base font-semibold" style="color: var(--text-primary);">View Key Responsibilities</summary>
+                        <ul class="list-disc list-outside pl-5 space-y-2 mt-2">
+                            <li>Led design projects for diverse clients, encompassing full brand identity creation, marketing collateral, and digital advertising creatives.</li>
+                            <li>3D/2D Asset Development: Created and optimized high- and low-poly 3D models using Blender and Maya for game prototypes and client visualizations.</li>
+                            <li>Managed projects from concept to final delivery, ensuring all visual assets maintained brand consistency and met technical specifications.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="experience-item mb-12 pl-12 relative timeline-line transition-all duration-300" data-category="other">
+                    <span class="timeline-dot absolute -left-[14px] top-0 w-7 h-7 rounded-full transition-all duration-300"></span>
+                    <p class="text-sm font-medium mb-1" style="color: var(--text-secondary);">Apr 2024 – Feb 2025</p>
+                    <h3 class="text-xl font-bold" style="color: var(--text-primary);">Technical Support Specialist</h3>
+                    <p class="text-md font-medium mb-3" style="color: var(--text-secondary);">24/7.ai – Bengaluru</p>
+                    <details class="text-sm" style="color: var(--text-secondary);">
+                        <summary class="cursor-pointer text-base font-semibold" style="color: var(--text-primary);">View Key Responsibilities</summary>
+                        <ul class="list-disc list-outside pl-5 space-y-2 mt-2">
+                            <li>Provided technical support for critical hardware and software issues, ensuring minimal user downtime and smooth system performance.</li>
+                            <li>Documented detailed resolutions using CRM tools, strengthening analytical and precise documentation practices.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="experience-item mb-12 pl-12 relative timeline-line transition-all duration-300" data-category="other">
+                    <span class="timeline-dot absolute -left-[14px] top-0 w-7 h-7 rounded-full transition-all duration-300"></span>
+                    <p class="text-sm font-medium mb-1" style="color: var(--text-secondary);">Aug 2023 – Feb 2024</p>
+                    <h3 class="text-xl font-bold" style="color: var(--text-primary);">Customer Assistance Specialist</h3>
+                    <p class="text-md font-medium mb-3" style="color: var(--text-secondary);">Amazon India – Pune</p>
+                    <details class="text-sm" style="color: var(--text-secondary);">
+                        <summary class="cursor-pointer text-base font-semibold" style="color: var(--text-primary);">View Key Responsibilities</summary>
+                        <ul class="list-disc list-outside pl-5 space-y-2 mt-2">
+                            <li>Delivered expert customer assistance for Amazon devices (Kindle, Echo, Fire TV), handling troubleshooting and advanced support issues.</li>
+                            <li>Managed escalated cases and maintained high customer satisfaction scores by employing strong empathy and clear communication.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="experience-item mb-12 pl-12 relative timeline-line transition-all duration-300" data-category="creative">
+                    <span class="timeline-dot absolute -left-[14px] top-0 w-7 h-7 rounded-full transition-all duration-300"></span>
+                    <p class="text-sm font-medium mb-1" style="color: var(--text-secondary);">Sep 2021 – Nov 2021</p>
+                    <h3 class="text-xl font-bold" style="color: var(--text-primary);">Game Tester</h3>
+                    <p class="text-md font-medium mb-3" style="color: var(--text-secondary);">Reliance Animation (F1 2021)</p>
+                    <details class="text-sm" style="color: var(--text-secondary);">
+                        <summary class="cursor-pointer text-base font-semibold" style="color: var(--text-primary);">View Key Responsibilities</summary>
+                        <ul class="list-disc list-outside pl-5 space-y-2 mt-2">
+                            <li>Conducted rigorous quality assurance testing on the F1 2021 game title, focusing on identifying visual glitches and performance issues.</li>
+                            <li>Detailed and prioritized bug reports using Jira, ensuring clear communication with development and design teams.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="experience-item mb-12 pl-12 relative timeline-line transition-all duration-300" data-category="creative">
+                    <span class="timeline-dot absolute -left-[14px] top-0 w-7 h-7 rounded-full transition-all duration-300"></span>
+                    <p class="text-sm font-medium mb-1" style="color: var(--text-secondary);">Aug 2021 – Sep 2021</p>
+                    <h3 class="text-xl font-bold" style="color: var(--text-primary);">Creative Designer</h3>
+                    <p class="text-md font-medium mb-3" style="color: var(--text-secondary);">Learnovate – Pune</p>
+                    <details class="text-sm" style="color: var(--text-secondary);">
+                        <summary class="cursor-pointer text-base font-semibold" style="color: var(--text-primary);">View Key Responsibilities</summary>
+                        <ul class="list-disc list-outside pl-5 space-y-2 mt-2">
+                            <li>Created engaging social media graphics and marketing materials for online educational campaigns.</li>
+                            <li>Assisted the development team in designing and refining website layouts to improve user experience (UX).</li>
+                        </ul>
+                    </details>
+                </div>
+                
+            </div>
+        </section>
+
+        <section id="education" class="py-16 md:py-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 section-container p-10">
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl font-extrabold mb-6" style="color: var(--accent);">Education</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold">BCA (Bachelor of Computer Applications)</h3>
+                            <p class="text-lg" style="color: var(--text-secondary);">Manipal University</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Certificate in Animation & Visual Effects</h3>
+                            <p class="text-lg" style="color: var(--text-secondary);">Frameboxx, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl font-extrabold mb-6" style="color: var(--accent);">Languages & Interests</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold">Languages</h3>
+                            <p class="text-lg" style="color: var(--text-secondary);">English, Hindi, Marathi, Basic Japanese</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Hobbies</h3>
+                            <p class="text-lg" style="color: var(--text-secondary);">Gaming, Football, Anime, Making Games</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-16" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+        <div class="container mx-auto max-w-5xl px-6 py-12 text-center">
+            <p style="color: var(--text-secondary);">&copy; 2025 Ashish Ahire. Crafted with a minimal design philosophy.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- THEME TOGGLE LOGIC ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+            const docHtml = document.documentElement;
+
+            // Check for saved theme in localStorage
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                docHtml.classList.add('dark');
+                lightIcon.classList.remove('hidden');
+            } else {
+                docHtml.classList.remove('dark');
+                darkIcon.classList.remove('hidden');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                // toggle icons
+                darkIcon.classList.toggle('hidden');
+                lightIcon.classList.toggle('hidden');
+
+                // if set via local storage previously
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        docHtml.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        docHtml.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    }
+                } else { // if NOT set via local storage previously
+                    if (docHtml.classList.contains('dark')) {
+                        docHtml.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        docHtml.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
+                }
+            });
+
+
+            // --- PORTFOLIO FILTER LOGIC ---
+            const skillButtons = document.querySelectorAll('.skill-btn');
+            const clearFilterButton = document.getElementById('clear-filter');
+            const portfolioItems = document.querySelectorAll('#portfolio-grid .portfolio-item');
+            const filterStatus = document.getElementById('filter-status');
+
+            let activeSkill = null;
+            
+            function filterPortfolioBySkill(skill) {
+                activeSkill = skill;
+                
+                skillButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.skill === skill));
+
+                let itemsFound = 0;
+                portfolioItems.forEach(item => {
+                    // Safety check added: check if item.dataset.skills exists before calling split()
+                    const skillData = item.dataset.skills;
+                    
+                    // If no skill data is present, or skill doesn't match, hide it
+                    if (!skillData) {
+                         // Apply hiding styles
+                         item.classList.remove('opacity-100', 'scale-100');
+                         item.classList.add('opacity-0', 'scale-95');
+                         setTimeout(() => {
+                             if (activeSkill === skill && item.classList.contains('opacity-0')) {
+                                 item.classList.add('hidden');
+                             }
+                         }, 400); 
+                         return;
+                    }
+
+                    const skills = skillData.split(',').map(s => s.trim());
+                    const isMatch = skills.includes(skill);
+
+                    if (isMatch) {
+                        item.classList.remove('hidden', 'opacity-0', 'scale-95'); 
+                        item.classList.add('opacity-100', 'scale-100');
+                        itemsFound++;
+                    } else {
+                        item.classList.remove('opacity-100', 'scale-100');
+                        item.classList.add('opacity-0', 'scale-95');
+                        
+                        setTimeout(() => {
+                            if (activeSkill === skill && item.classList.contains('opacity-0')) {
+                                item.classList.add('hidden');
+                            }
+                        }, 400); // match transition duration
+                    }
+                });
+
+                // Update status message
+                if (itemsFound === 0) {
+                     filterStatus.textContent = `No direct projects found for "${activeSkill}". This skill is demonstrated in my Experience section.`;
+                } else {
+                    filterStatus.textContent = `Showing ${itemsFound} project${itemsFound === 1 ? '' : 's'} for: "${activeSkill}"`;
+                }
+            }
+
+            function clearFilter() {
+                activeSkill = null;
+                filterStatus.textContent = '';
+                skillButtons.forEach(btn => btn.classList.remove('active'));
+                
+                portfolioItems.forEach(item => {
+                    item.classList.remove('hidden', 'opacity-0', 'scale-95');
+                    item.classList.add('opacity-100', 'scale-100');
+                });
+            }
+
+            // --- EXPERIENCE TOGGLE LOGIC ---
+            const experienceToggleButtons = document.querySelectorAll('.exp-toggle-btn');
+            const experienceItems = document.querySelectorAll('.experience-item'); 
+            
+            function filterExperience(category) {
+                experienceToggleButtons.forEach(btn => btn.classList.remove('active'));
+                const activeBtn = document.querySelector(`.exp-toggle-btn[data-category="${category}"]`);
+                if (activeBtn) activeBtn.classList.add('active');
+
+                experienceItems.forEach(item => {
+                    const isMatch = (category === 'all' || item.dataset.category === category);
+                    item.style.maxHeight = isMatch ? '1000px' : '0';
+                    item.style.opacity = isMatch ? '1' : '0';
+                    item.style.visibility = isMatch ? 'visible' : 'hidden';
+                    if (isMatch) {
+                        item.classList.remove('mb-0');
+                        item.classList.add('mb-12');
+                    } else {
+                        item.classList.remove('mb-12');
+                        item.classList.add('mb-0');
+                    }
+                });
+            }
+            
+             // --- ADJUST EXPERIENCE STYLING FOR HIDING/SHOWING ---
+             experienceItems.forEach(item => {
+                item.style.transition = 'max-height 0.5s ease, opacity 0.3s ease, visibility 0.3s, margin-bottom 0.5s ease';
+                item.style.overflow = 'hidden';
+            });
+
+
+            // --- EVENT LISTENERS ---
+            skillButtons.forEach(btn => {
+                btn.addEventListener('click', () => filterPortfolioBySkill(btn.dataset.skill));
+            });
+
+            clearFilterButton.addEventListener('click', clearFilter);
+
+            experienceToggleButtons.forEach(btn => {
+                btn.addEventListener('click', () => filterExperience(btn.dataset.category));
+            });
+            
+            // --- SMOOTH SCROLL FOR NAV ---
+            document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        const offsetTop = targetElement.offsetTop - 64; // 64px for nav height
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- INITIAL STATE ---
+            filterExperience('all');
+            document.querySelector('.exp-toggle-btn[data-category="all"]').classList.add('active');
+        });
+    </script>
+</body>
+</html>
